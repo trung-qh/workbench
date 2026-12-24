@@ -14,5 +14,9 @@ setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
 autoload -Uz compinit
 compinit
 
+# Default editor
+export EDITOR="nvim"
+export VISUAL="nvim"
+
 # Starship prompt
 eval "$(starship init zsh)"

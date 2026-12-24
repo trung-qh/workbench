@@ -1,0 +1,50 @@
+[mgr]
+show_hidden = false
+sort_by = "natural"
+sort_dir_first = true
+
+[opener]
+edit = [
+  { run = 'nvim %s', block = true, desc = "Neovim", for = "linux" },
+  { run = 'nvim %s', block = true, desc = "Neovim", for = "macos" },
+]
+image = [
+  { run = 'loupe %s', orphan = true, desc = "Image Viewer", for = "linux" },
+  { run = 'open -a Preview %s', orphan = true, desc = "Preview", for = "macos" },
+]
+pdf = [
+  { run = 'papers %s', orphan = true, desc = "Document Viewer", for = "linux" },
+  { run = 'open -a Preview %s', orphan = true, desc = "Preview", for = "macos" },
+]
+browser = [
+  { run = 'firefox %s', orphan = true, desc = "Firefox", for = "linux" },
+  { run = 'open -a Firefox %s', orphan = true, desc = "Firefox", for = "macos" },
+]
+text_gui = [
+  { run = 'gnome-text-editor %s', orphan = true, desc = "Text Editor", for = "linux" },
+]
+open = [
+  { run = 'xdg-open %s1', orphan = true, desc = "Open", for = "linux" },
+  { run = 'open %s', orphan = true, desc = "Open", for = "macos" },
+]
+
+[open]
+prepend_rules = [
+  # Images -> Image Viewer (Loupe on Linux, Preview on macOS)
+  { mime = "image/*", use = [ "image", "browser", "open" ] },
+
+  # PDFs & documents -> Document Viewer (Papers on Linux, Preview on macOS)
+  { mime = "application/pdf", use = [ "pdf", "browser", "open" ] },
+  { url = "*.{pdf,epub,djvu,cbz,cbr}", use = [ "pdf", "open" ] },
+
+  # HTML -> Firefox
+  { url = "*.{html,htm}", use = [ "browser", "edit", "open" ] },
+
+  # Markdown -> Neovim (with Text Editor / interactive choices available)
+  { url = "*.{md,markdown}", use = [ "edit", "text_gui", "open" ] },
+
+  # Text, code, and structured config files -> Neovim
+  { mime = "text/*", use = [ "edit", "text_gui", "open" ] },
+  { mime = "application/{json,ndjson,toml,xml,yaml,x-yaml,javascript,typescript,x-sh}", use = [ "edit", "open" ] },
+  { url = "*.{toml,json,jsonc,yaml,yml,lua,rs,py,c,h,cpp,hpp,java,js,jsx,ts,tsx,sh,zsh,css,scss,ghostty}", use = [ "edit", "open" ] },
+]

@@ -1,0 +1,5 @@
+# 'e' is unbound in Yazi's default keymap (while 'v' is visual selection mode).
+[[mgr.prepend_keymap]]
+on   = "e"
+run  = "shell --block 'nvim %s'"
+desc = "Open hovered/selected file(s) in Neovim"
