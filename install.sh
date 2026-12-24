@@ -81,4 +81,19 @@ copy_file "$REPO_DIR/ghostty/config.ghostty" "$GHOSTTY_DIR/config.ghostty"
 copy_dir  "$REPO_DIR/yazi" "$HOME/.config/yazi"
 copy_dir  "$REPO_DIR/nvim" "$HOME/.config/nvim"
 copy_dir  "$REPO_DIR/Pictures/Wallpapers" "$HOME/Pictures/Wallpapers"
+
+if [[ "$OS" == "Linux" ]]; then
+  PW_DIR="$HOME/.config/pipewire/pipewire.conf.d"
+  PW_SRC="$REPO_DIR/pipewire/pipewire.conf.d"
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "would install PipeWire speaker filter: $PW_SRC/ -> $PW_DIR/"
+  else
+    mkdir -p "$PW_DIR"
+    cp "$PW_SRC/Dolby_Dynamic_Balanced.irs" "$PW_DIR/Dolby_Dynamic_Balanced.irs"
+    sed "s|@PIPEWIRE_CONFD_DIR@|$PW_DIR|g" "$PW_SRC/Dolby_Dynamic_Balanced.conf" > "$PW_DIR/Dolby_Dynamic_Balanced.conf"
+    echo "installed PipeWire speaker filter: $PW_DIR/Dolby_Dynamic_Balanced.conf"
+    echo "note: run 'systemctl --user restart pipewire wireplumber pipewire-pulse' to reload audio"
+  fi
+fi
+
 echo "Done."
