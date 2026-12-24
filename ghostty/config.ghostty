@@ -1,0 +1,21 @@
+theme = TokyoNight Night
+
+window-theme = ghostty
+background-opacity = 0.95
+
+adw-toolbar-style = flat
+gtk-titlebar-style = tabs
+gtk-wide-tabs = false
+
+font-size = 12
+window-width = 110
+window-height = 32
+
+window-padding-x = 10
+window-padding-y = 4
+
+# Mac-style Cmd (physical Left Alt swapped to Super) copy/paste & tabs
+keybind = super+c=copy_to_clipboard:mixed
+keybind = super+v=paste_from_clipboard
+keybind = super+t=new_tab
+keybind = super+w=close_tab:this

@@ -1,0 +1,163 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Pastel Powerline preset adapted to Ghostty's exact "TokyoNight Night" palette
+# (/usr/share/ghostty/themes/TokyoNight Night)
+palette = "tokyonight_night"
+
+format = """
+[](purple)\
+$os\
+$username\
+[](bg:red fg:purple)\
+$directory\
+[](fg:red bg:yellow)\
+$git_branch\
+$git_status\
+[](fg:yellow bg:cyan)\
+$c\
+$cpp\
+$elixir\
+$elm\
+$golang\
+$gradle\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+$scala\
+[](fg:cyan bg:blue)\
+$docker_context\
+[](fg:blue bg:slate)\
+$time\
+[ ](fg:slate)\
+"""
+
+# Disable the blank line at the start of the prompt
+# add_newline = false
+
+[palettes.tokyonight_night]
+bg = "#1a1b26"
+fg = "#c0caf5"
+slate = "#414868"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+purple = "#bb9af7"
+cyan = "#7dcfff"
+
+[username]
+show_always = true
+style_user = "bg:purple fg:bg"
+style_root = "bg:purple fg:bg bold"
+format = '[$user ]($style)'
+disabled = false
+
+[os]
+style = "bg:purple fg:bg"
+format = '[$symbol]($style)'
+disabled = false
+
+[os.symbols]
+Fedora = " "
+Arch = "󰣇 "
+Macos = " "
+Linux = " "
+
+[directory]
+style = "bg:red fg:bg"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[c]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bg:blue fg:bg"
+format = '[ $symbol $context ]($style)'
+
+[elixir]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[git_branch]
+symbol = ""
+style = "bg:yellow fg:bg"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:yellow fg:bg"
+format = '[$all_status$ahead_behind ]($style)'
+
+[golang]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = "󰆥 "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[scala]
+symbol = " "
+style = "bg:cyan fg:bg"
+format = '[ $symbol ($version) ]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:slate fg:fg"
+format = '[  $time ]($style)'
