@@ -1,7 +1,11 @@
-# PATH (matches ~/.bashrc, including ~/.local/bin for CLI tools)
+# PATH (matches ~/.bashrc, including ~/.local/bin and ~/.cargo/bin for CLI tools)
 case ":$PATH:" in
   *":$HOME/.local/bin:$HOME/bin:"*) ;;
   *) export PATH="$HOME/.local/bin:$HOME/bin:$PATH" ;;
+esac
+case ":$PATH:" in
+  *":$HOME/.cargo/bin:"*) ;;
+  *) [ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH" ;;
 esac
 
 # History
