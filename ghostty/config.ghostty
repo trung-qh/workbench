@@ -1,7 +1,7 @@
 theme = TokyoNight Night
 
 window-theme = ghostty
-background-opacity = 0.95
+background-opacity = 0.9
 
 adw-toolbar-style = flat
 gtk-titlebar-style = tabs
