@@ -42,7 +42,10 @@ return {
         local is_dir = vim.fn.isdirectory(data.file) == 1
         local is_empty = data.file == "" and vim.bo[data.buf].buftype == ""
         if is_dir then
+          local dir_buf = data.buf
           vim.cmd.cd(data.file)
+          vim.cmd.enew()
+          pcall(vim.api.nvim_buf_delete, dir_buf, { force = true })
         end
         require("nvim-tree.api").tree.toggle({ focus = is_dir or is_empty, find_file = true })
       end,

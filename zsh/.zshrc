@@ -18,5 +18,14 @@ compinit
 export EDITOR="nvim"
 export VISUAL="nvim"
 
+# Yazi shortcut: 'q' exits into the last visited directory, 'Q' exits without changing directory
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
+
 # Starship prompt
 eval "$(starship init zsh)"
