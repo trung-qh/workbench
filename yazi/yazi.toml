@@ -40,8 +40,8 @@ prepend_rules = [
   # HTML -> Firefox
   { url = "*.{html,htm}", use = [ "browser", "edit", "open" ] },
 
-  # Markdown -> Neovim (with Text Editor / interactive choices available)
-  { url = "*.{md,markdown}", use = [ "edit", "text_gui", "open" ] },
+  # Markdown -> Firefox (use 'e' to edit straight in Neovim)
+  { url = "*.{md,markdown}", use = [ "browser", "edit", "text_gui", "open" ] },
 
   # Text, code, and structured config files -> Neovim
   { mime = "text/*", use = [ "edit", "text_gui", "open" ] },
