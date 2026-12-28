@@ -15,10 +15,11 @@ return {
       menu = { border = "rounded" },
       documentation = {
         auto_show = true,
-        auto_show_delay_ms = 100,
+        auto_show_delay_ms = 0,
         window = {
           border = "rounded",
           desired_min_width = 25,
+          desired_min_height = 5,
           max_width = 80,
         },
       },
