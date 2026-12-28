@@ -3,7 +3,10 @@ return {
   version = "1.*",
   dependencies = { "rafamadriz/friendly-snippets" },
   opts = {
-    keymap = { preset = "default" },
+    keymap = {
+      preset = "enter",
+      ["<Esc>"] = { "cancel", "fallback" },
+    },
     appearance = {
       nerd_font_variant = "mono",
     },
@@ -11,6 +14,7 @@ return {
       menu = { border = "rounded" },
       documentation = {
         auto_show = true,
+        auto_show_delay_ms = 100,
         window = { border = "rounded" },
       },
     },
