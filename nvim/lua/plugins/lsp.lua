@@ -23,8 +23,14 @@ return {
       "saghen/blink.cmp",
     },
     config = function()
+      local capabilities = require("blink.cmp").get_lsp_capabilities()
+      -- Workaround: blink.cmp v1.10.2 does not merge completionList.itemDefaults.data
+      -- into existing item.data, which drops uri/position on pyright completionItem/resolve.
+      capabilities.textDocument.completion.completionList = {
+        itemDefaults = { "commitCharacters", "editRange", "insertTextFormat", "insertTextMode" },
+      }
       vim.lsp.config("*", {
-        capabilities = require("blink.cmp").get_lsp_capabilities(),
+        capabilities = capabilities,
       })
 
       require("mason-lspconfig").setup({
