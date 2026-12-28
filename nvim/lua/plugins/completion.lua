@@ -5,6 +5,7 @@ return {
   opts = {
     keymap = {
       preset = "enter",
+      ["<Tab>"] = { "select_and_accept", "fallback" },
       ["<Esc>"] = { "cancel", "fallback" },
     },
     appearance = {
@@ -14,8 +15,12 @@ return {
       menu = { border = "rounded" },
       documentation = {
         auto_show = true,
-        auto_show_delay_ms = 100,
-        window = { border = "rounded" },
+        auto_show_delay_ms = 0,
+        window = {
+          border = "rounded",
+          desired_min_width = 30,
+          max_width = 60,
+        },
       },
     },
     sources = {
