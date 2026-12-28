@@ -18,7 +18,7 @@ return {
         auto_show_delay_ms = 100,
         window = {
           border = "rounded",
-          desired_min_width = 50,
+          desired_min_width = 25,
           max_width = 80,
         },
       },
