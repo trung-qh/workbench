@@ -29,7 +29,15 @@ return {
         prepend_args = { "--print-width", "120", "--tab-width", "2" },
       },
       ruff_format = {
-        prepend_args = { "--line-length", "120" },
+        args = {
+          "format",
+          "--force-exclude",
+          "--line-length",
+          "120",
+          "--stdin-filename",
+          "$FILENAME",
+          "-",
+        },
       },
       rustfmt = {
         prepend_args = { "--config", "max_width=120" },
