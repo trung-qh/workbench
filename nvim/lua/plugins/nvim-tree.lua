@@ -14,6 +14,7 @@ return {
       enable = true,
     },
     renderer = {
+      root_folder_label = ":t",
       highlight_git = "name",
       highlight_opened_files = "name",
       icons = {
